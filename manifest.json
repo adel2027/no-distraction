@@ -1,21 +1,47 @@
 {
   "manifest_version": 3,
-  "name": "No Distraction — Audio (Personal)",
-  "version": "1.5.1",
-  "description": "Personal build: video focus mode, plus tab audio boost (100–500%) and a separate voice enhance control.",
-  "minimum_chrome_version": "116",
-  "permissions": ["tabCapture", "offscreen", "storage", "scripting", "activeTab"],
-  "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "background.js" },
-  "action": {
-    "default_title": "No Distraction — audio & focus",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
-  },
-  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "content_scripts": [
-    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle", "all_frames": true }
+  "name": "No Distraction",
+  "version": "1.4.2",
+  "description": "Hide page clutter and watch videos without distractions. Keep scrolling as usual.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
   ],
-  "commands": {
-    "toggle-panel": { "suggested_key": { "default": "Alt+D" }, "description": "Open or close the No Distraction panel" }
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "No Distraction",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "no-distraction@adel.read.work",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
   }
 }

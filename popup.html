@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No Distraction</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="controls.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="popup">
+    <header>
+      <img src="icon32.png" alt="" width="26" height="26">
+      <h1>No Distraction</h1>
+      <button class="theme-toggle" id="theme" type="button" aria-label="Black theme" aria-pressed="false" title="Switch to black theme" disabled>
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 14.3A8.9 8.9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/>
+        </svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </svg>
+      </button>
+    </header>
+    <div class="settings">
+      <label class="setting">
+        <span><strong>Video only</strong><small>Hide page clutter in this tab</small></span>
+        <input type="checkbox" role="switch" id="video" aria-label="Video only" disabled>
+      </label>
+      <label class="setting">
+        <span><strong>Hide scrollbars</strong><small>All websites · scrolling stays on</small></span>
+        <input type="checkbox" role="switch" id="scrollbars" aria-label="Hide scrollbars" disabled>
+      </label>
+      <div class="radius-setting">
+        <div class="radius-heading">
+          <label for="video-radius">Video corner radius</label>
+          <output id="radius-value" for="video-radius" aria-hidden="true">24 px</output>
+        </div>
+        <input id="video-radius" type="range" min="0" max="48" value="24" disabled>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
